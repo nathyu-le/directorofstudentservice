@@ -1,6 +1,6 @@
 # Đề xuất dự án UniSupport
 
-**Phiên bản 6.3 · 29/11/2026 · Bản công bố để review trong repo (Mô phỏng)**
+**Phiên bản 6.4 · 29/11/2026 · Bản công bố để review trong repo (Mô phỏng)**
 
 **Bên đề xuất:** Nhóm Solo Leveling. **Khách hàng:** Aurora University (Mô phỏng).
 
@@ -36,14 +36,14 @@ Lịch dự kiến 15 tuần từ 12/10/2026 đến 22/01/2027. Đội thực th
 
 ## 4. Báo giá và thanh toán
 
-Giá dự báo trước VAT **334.359.375 đồng** theo [bảng tính Q-01 đến Q-06](docs/05-project/quotation.xlsx). Dự toán Master Plan 6.3 gồm 324,65 giờ kế hoạch và 32 giờ dự phòng chưa phân bổ. Tạm áp đơn giá tham chiếu 937.500 đồng/giờ của bản 6.2 để thấy tác động từ 36,65 giờ bổ sung cho kiểm thử và sửa lỗi. Giá và phạm vi cam kết cần duyệt theo [quy trình CR](docs/05-project/change-control.md). Thuế và chi phí bên ngoài cần xác nhận khi ký.
+Giá chào dự kiến trước VAT **262.766.539 đồng** theo [bảng tính Q-01 đến Q-06](docs/05-project/quotation.xlsx), trên 324,65 giờ kế hoạch và 32 giờ dự phòng của Master Plan 6.3. Sheet **Cơ sở đơn giá** tính chi phí mỗi vai trò từ chi phí nhân sự tháng chia giờ chuẩn, cộng phụ phí nhân sự và chi phí chung phân bổ. Đơn giá chào bằng chi phí đầy đủ mỗi giờ chia cho một trừ biên lợi nhuận gộp mục tiêu 35%. Q-xx dùng số giờ từng vai trò, dự phòng tính một lần. Mức nhân sự, công suất phân bổ, overhead và biên là giả định mô phỏng. Thuế và chi phí ngoài phạm vi xác nhận khi ký. Khi effort, cơ cấu đội hoặc điều kiện thương mại đổi, đánh giá theo [quy trình CR](docs/05-project/change-control.md) trước khi cam kết.
 
 | Đợt | Điều kiện đề xuất | Tỷ lệ | VNĐ |
 | --- | --- | --- | --- |
-| 1 | MS-01 được xác nhận qua thử đăng nhập, đăng xuất và quyền. | 30% | 100.307.813 |
-| 2 | MS-02 được xác nhận qua luồng gửi và theo dõi hồ sơ. | 30% | 100.307.813 |
-| 3 | MS-05 được xác nhận qua bản tích hợp và sáu báo cáo, kế thừa MS-03 và MS-04. | 30% | 100.307.813 |
-| 4 | MS-06 được xác nhận qua hồ sơ bàn giao và bằng chứng người nhận chạy lại. | 10% | 33.435.936 |
+| 1 | MS-01 được xác nhận qua thử đăng nhập, đăng xuất và quyền. | 30% | 78.829.962 |
+| 2 | MS-02 được xác nhận qua luồng gửi và theo dõi hồ sơ. | 30% | 78.829.962 |
+| 3 | MS-05 được xác nhận qua bản tích hợp và sáu báo cáo, kế thừa MS-03 và MS-04. | 30% | 78.829.962 |
+| 4 | MS-06 được xác nhận qua hồ sơ bàn giao và bằng chứng người nhận chạy lại. | 10% | 26.276.653 |
 
 ## 5. Rủi ro và quyết định
 
