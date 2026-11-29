@@ -8,9 +8,9 @@ Dùng [fixture và quy trình chạy](fixtures.md), [hợp đồng API](../02-do
 
 **Chuẩn bị:** Fixture độc lập. Actor chính SV-A. Tạo yêu cầu mới theo JSON cơ sở trong fixture.
 
-1. Dữ liệu mẫu: loại Học vụ, tiêu đề Xin xác nhận sinh viên, mô tả Xin hướng dẫn thủ tục. Dùng SV-A hoặc actor đối chứng được nêu trong tình huống.
-2. Gửi qua `POST /api/requests` với các trường thay đổi đã nêu. Với nhiều lượt, ghi riêng payload, status và ID/phiên bản trả về.
-3. Kiểm submissions, requests và history theo khóa hoặc request_id theo expected; nếu bị từ chối, đọc lại để xác nhận dữ liệu nghiệp vụ giữ nguyên.
+1. Đăng nhập SV-A. Đặt khóa UUID v4 mới, category_id=101, tiêu đề và mô tả theo fixture.
+2. Gửi POST /api/requests một lần. Lưu HTTP 201, request_id, reference và người tạo.
+3. Mở hàng chờ bằng DP-All. So đúng reference, trạng thái Received và chủ SV-A; tìm một CREATED theo request_id.
 
 **Mong đợi:** Tạo đúng một yêu cầu có mã duy nhất, chủ từ phiên, Đã tiếp nhận; hàng chờ thấy cùng mã.
 
@@ -22,9 +22,9 @@ Dùng [fixture và quy trình chạy](fixtures.md), [hợp đồng API](../02-do
 
 **Chuẩn bị:** Fixture độc lập. Actor chính SV-A. Tạo yêu cầu mới theo JSON cơ sở trong fixture.
 
-1. Tiêu đề chỉ có khoảng trắng hoặc mô tả trống. Dùng SV-A hoặc actor đối chứng được nêu trong tình huống.
-2. Gửi qua `POST /api/requests` với các trường thay đổi đã nêu. Với nhiều lượt, ghi riêng payload, status và ID/phiên bản trả về.
-3. Kiểm submissions, requests và history theo khóa hoặc request_id theo expected; nếu bị từ chối, đọc lại để xác nhận dữ liệu nghiệp vụ giữ nguyên.
+1. Chuẩn bị hai UUID mới. Lượt A thay title bằng ba dấu cách, lượt B bỏ description.
+2. Gửi lần lượt hai payload bằng SV-A. Ghi lỗi 422 và trường lỗi tương ứng; trên cùng màn hình kiểm giá trị đã nhập còn nguyên.
+3. Dò cả hai khóa trong submissions và so số requests/history với mốc ban đầu. Không có hồ sơ/CREATED cho hai lượt bị từ chối.
 
 **Mong đợi:** Báo tại trường; không tạo yêu cầu hay lịch sử một phần.
 
@@ -36,9 +36,9 @@ Dùng [fixture và quy trình chạy](fixtures.md), [hợp đồng API](../02-do
 
 **Chuẩn bị:** Fixture độc lập. Actor chính SV-A. Tạo yêu cầu mới theo JSON cơ sở trong fixture.
 
-1. Phiên SV-A gửi thêm student_id=SV-B. Dùng SV-A hoặc actor đối chứng được nêu trong tình huống.
-2. Gửi qua `POST /api/requests` với các trường thay đổi đã nêu. Với nhiều lượt, ghi riêng payload, status và ID/phiên bản trả về.
-3. Kiểm submissions, requests và history theo khóa hoặc request_id theo expected; nếu bị từ chối, đọc lại để xác nhận dữ liệu nghiệp vụ giữ nguyên.
+1. Đăng nhập SV-A. Dùng JSON cơ sở và thêm student_id=102 (SV-B).
+2. Gửi một lần, lấy request_id. So trường student_id trong requests với ID của phiên SV-A.
+3. Đọc hồ sơ bằng SV-A rồi dùng SV-B thử mở đúng mã. Lưu chủ sở hữu từ dữ liệu và kết quả truy cập hai tài khoản.
 
 **Mong đợi:** Chủ vẫn là SV-A; không chấp nhận student_id từ trình duyệt.
 
@@ -50,9 +50,9 @@ Dùng [fixture và quy trình chạy](fixtures.md), [hợp đồng API](../02-do
 
 **Chuẩn bị:** Fixture độc lập. Actor chính SV-A. Tạo yêu cầu mới theo JSON cơ sở trong fixture.
 
-1. Gửi lại cùng submission_key hai lần. Dùng SV-A hoặc actor đối chứng được nêu trong tình huống.
-2. Gửi qua `POST /api/requests` với các trường thay đổi đã nêu. Với nhiều lượt, ghi riêng payload, status và ID/phiên bản trả về.
-3. Kiểm submissions, requests và history theo khóa hoặc request_id theo expected; nếu bị từ chối, đọc lại để xác nhận dữ liệu nghiệp vụ giữ nguyên.
+1. Đăng nhập SV-A, tạo một UUID và lưu payload đầy đủ.
+2. Gửi hai lần liên tiếp với cùng payload và khóa. Ghi HTTP 201 rồi 200, so request_id và reference hai lượt.
+3. Theo cặp SV-A/khóa, đếm submissions, requests và CREATED. Mỗi tập tăng đúng một.
 
 **Mong đợi:** Trả cùng mã; tổng số yêu cầu tăng một, không hai.
 
@@ -64,9 +64,9 @@ Dùng [fixture và quy trình chạy](fixtures.md), [hợp đồng API](../02-do
 
 **Chuẩn bị:** Fixture độc lập. Actor chính SV-A. Tạo yêu cầu mới theo JSON cơ sở trong fixture.
 
-1. Commit tạo xong nhưng client không nhận response; gửi lại cùng khóa/payload. Dùng SV-A hoặc actor đối chứng được nêu trong tình huống.
-2. Gửi qua `POST /api/requests` với các trường thay đổi đã nêu. Với nhiều lượt, ghi riêng payload, status và ID/phiên bản trả về.
-3. Kiểm submissions, requests và history theo khóa hoặc request_id theo expected; nếu bị từ chối, đọc lại để xác nhận dữ liệu nghiệp vụ giữ nguyên.
+1. Dùng SV-A gửi JSON cơ sở với khóa mới. Dùng điểm kiểm thử để ngắt việc nhận phản hồi sau khi đã xác nhận commit.
+2. Tắt giả lập ngắt kết nối. Gửi lại bằng SV-A với đúng UUID và JSON cũ. Lưu HTTP 200 và reference đã commit.
+3. Đối chiếu dữ liệu cho khóa với mốc trước gửi. Phải có một request và một CREATED. Nếu chưa xác nhận được điểm ngắt sau commit, ghi Blocked và thiếu đầu vào.
 
 **Mong đợi:** HTTP 200 cùng reference; DB 1 request và 1 event CREATED cho khóa.
 
@@ -78,9 +78,9 @@ Dùng [fixture và quy trình chạy](fixtures.md), [hợp đồng API](../02-do
 
 **Chuẩn bị:** Fixture độc lập. Actor chính SV-A. Tạo yêu cầu mới theo JSON cơ sở trong fixture.
 
-1. Cùng student/key nhưng đổi description. Dùng SV-A hoặc actor đối chứng được nêu trong tình huống.
-2. Gửi qua `POST /api/requests` với các trường thay đổi đã nêu. Với nhiều lượt, ghi riêng payload, status và ID/phiên bản trả về.
-3. Kiểm submissions, requests và history theo khóa hoặc request_id theo expected; nếu bị từ chối, đọc lại để xác nhận dữ liệu nghiệp vụ giữ nguyên.
+1. Gửi JSON cơ sở bằng SV-A, lưu mã và mô tả ban đầu.
+2. Giữ cùng khóa, thay mô tả bằng “Đổi nội dung trong ca thử”, rồi gửi lại. Lưu 409 SUBMISSION_KEY_CONFLICT.
+3. Đọc lại request và lịch sử theo mã ban đầu. Mô tả cũ giữ nguyên, không có CREATED mới.
 
 **Mong đợi:** 409 SUBMISSION_KEY_CONFLICT; bản đã tạo không đổi.
 
@@ -92,9 +92,9 @@ Dùng [fixture và quy trình chạy](fixtures.md), [hợp đồng API](../02-do
 
 **Chuẩn bị:** Fixture độc lập. Actor chính SV-A. Tạo yêu cầu mới theo JSON cơ sở trong fixture.
 
-1. Cùng nội dung nhưng hai UUID khác nhau. Dùng SV-A hoặc actor đối chứng được nêu trong tình huống.
-2. Gửi qua `POST /api/requests` với các trường thay đổi đã nêu. Với nhiều lượt, ghi riêng payload, status và ID/phiên bản trả về.
-3. Kiểm submissions, requests và history theo khóa hoặc request_id theo expected; nếu bị từ chối, đọc lại để xác nhận dữ liệu nghiệp vụ giữ nguyên.
+1. Đăng nhập SV-A và tạo hai UUID khác nhau cho cùng tiêu đề, mô tả và category_id.
+2. Gửi mỗi UUID một lần. Đối chiếu hai HTTP 201 và hai request_id/reference khác nhau.
+3. Tìm hai mã trên hàng chờ và kiểm mỗi khóa có một request và một CREATED.
 
 **Mong đợi:** Tạo 2 yêu cầu hợp lệ; không chống trùng theo nội dung để làm mất ý định mới.
 
@@ -106,9 +106,9 @@ Dùng [fixture và quy trình chạy](fixtures.md), [hợp đồng API](../02-do
 
 **Chuẩn bị:** Fixture độc lập. Actor chính SV-A. Tạo yêu cầu mới theo JSON cơ sở trong fixture.
 
-1. Đọc và lưu ảnh chụp submissions, requests và history theo khóa hoặc request_id trước thao tác. Dùng payload hợp lệ của actor SV-A.
-2. Bật điểm lỗi ghi history trên build thử rồi gọi `POST /api/requests` một lần. Xác nhận log đã qua ghi nghiệp vụ trước lỗi.
-3. Tắt giả lập. Đọc từ kết nối khác, so submissions, requests và history theo khóa hoặc request_id với trước thao tác. Lưu HTTP 500, mã đối chiếu và kết quả so sánh.
+1. Chụp trạng thái của submissions, requests và history trước test. Chuẩn bị payload hợp lệ với khóa mới cho SV-A.
+2. Trên build test, bật lỗi ở bước ghi history sau ghi nghiệp vụ nhưng trước commit. Gửi một lượt và lưu 500 cùng mã đối chiếu.
+3. Tắt điểm lỗi. Đọc bằng kết nối khác, kiểm khóa/mã chưa phát sinh và dữ liệu quay về trạng thái trước test.
 
 **Mong đợi:** 500 INTERNAL_ERROR không chi tiết DB; dữ liệu/version/history rollback về trước thao tác, không có bản ghi mồ côi.
 
@@ -120,9 +120,9 @@ Dùng [fixture và quy trình chạy](fixtures.md), [hợp đồng API](../02-do
 
 **Chuẩn bị:** Fixture độc lập. Actor chính SV-A. Tạo yêu cầu mới theo JSON cơ sở trong fixture.
 
-1. Gửi riêng tiêu đề Unicode dài 150 và 151 ký tự, mô tả dài 4000 và 4001 ký tự, category 199 đã ngừng và category 103 Chưa xác định. Dùng SV-A hoặc actor đối chứng được nêu trong tình huống.
-2. Gửi qua `POST /api/requests` với các trường thay đổi đã nêu. Với nhiều lượt, ghi riêng payload, status và ID/phiên bản trả về.
-3. Kiểm submissions, requests và history theo khóa hoặc request_id theo expected; nếu bị từ chối, đọc lại để xác nhận dữ liệu nghiệp vụ giữ nguyên.
+1. Chuẩn bị sáu payload độc lập bằng SV-A với UUID mới. Chỉ đổi một trường mỗi lượt: title 150/151 ký tự, description 4000/4001 ký tự, category 199/103.
+2. Gửi từng lượt, ghi bảng khóa, biến thể, HTTP và trường lỗi. Trên UI đối chiếu trường bị từ chối vẫn giữ giá trị.
+3. Đối chiếu từng khóa với submissions, requests và CREATED. Chỉ các biến thể 150, 4000 và category 103 được tạo.
 
 **Mong đợi:** Chỉ chấp nhận khi không quá giới hạn và danh mục hoạt động. Báo lỗi tại trường sai, giữ dữ liệu nhập và không thêm hồ sơ/lịch sử ở lượt bị từ chối.
 
@@ -134,9 +134,9 @@ Dùng [fixture và quy trình chạy](fixtures.md), [hợp đồng API](../02-do
 
 **Chuẩn bị:** Fixture độc lập. Actor chính SV-A. Tạo yêu cầu mới theo JSON cơ sở trong fixture.
 
-1. SV-A gửi UUID hợp lệ kèm student_id=102, role=Manager, department_id=201, assignee_id=111, status=Closed và các mốc do máy khách chỉ định. Dùng SV-A hoặc actor đối chứng được nêu trong tình huống.
-2. Gửi qua `POST /api/requests` với các trường thay đổi đã nêu. Với nhiều lượt, ghi riêng payload, status và ID/phiên bản trả về.
-3. Kiểm submissions, requests và history theo khóa hoặc request_id theo expected; nếu bị từ chối, đọc lại để xác nhận dữ liệu nghiệp vụ giữ nguyên.
+1. Đăng nhập SV-A. Thêm student_id=102, role=Manager, department_id=201, assignee_id=111, status=Closed và các mốc do máy khách chỉ định.
+2. Gửi một lần, lưu request_id. Đọc dữ liệu theo mã; đối chiếu chủ, trạng thái, phiên bản và toàn bộ trường trách nhiệm/thời gian.
+3. Xác nhận Received, version 1, trường trách nhiệm/mốc xử lý trống và created_at theo đồng hồ máy chủ. Đếm một submission và một CREATED công khai.
 
 **Mong đợi:** Máy chủ lấy chủ từ phiên, tạo Received, phiên bản 1, trường trách nhiệm và hạn/mốc xử lý rỗng, giờ tạo từ máy chủ. Có đúng một submission và một CREATED công khai.
 
@@ -148,9 +148,9 @@ Dùng [fixture và quy trình chạy](fixtures.md), [hợp đồng API](../02-do
 
 **Chuẩn bị:** Fixture độc lập. Actor chính SV-A. Tạo yêu cầu mới theo JSON cơ sở trong fixture.
 
-1. Gửi submission_key không đúng UUID v4. Sau đó gửi khóa hợp lệ với khoảng trắng đầu/cuối, rồi gửi lại cùng khóa với chuỗi đã bỏ khoảng trắng. Dùng SV-A hoặc actor đối chứng được nêu trong tình huống.
-2. Gửi qua `POST /api/requests` với các trường thay đổi đã nêu. Với nhiều lượt, ghi riêng payload, status và ID/phiên bản trả về.
-3. Kiểm submissions, requests và history theo khóa hoặc request_id theo expected; nếu bị từ chối, đọc lại để xác nhận dữ liệu nghiệp vụ giữ nguyên.
+1. Dùng SV-A gửi khóa “bad-key”, kiểm 422 và dữ liệu không tăng.
+2. Tạo UUID v4 mới, thử biểu diễn có khoảng trắng đầu/cuối như ca gốc, rồi gửi lại biểu diễn đã bỏ khoảng trắng.
+3. So HTTP 201/200 và mã giống nhau ở hai lượt hợp lệ. Kiểm một submission, một hồ sơ và một CREATED cho khóa chuẩn.
 
 **Mong đợi:** Khóa sai báo 422. Hai cách nhập tương đương trả 201 rồi 200 cùng mã, chỉ một submission/hồ sơ/CREATED.
 

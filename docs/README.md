@@ -11,7 +11,7 @@
 | Nội dung | Nơi tra |
 | --- | --- |
 | Scope và non-goals | [Proposal mục 2](../project_proposal.md#2-phạm-vi-và-giả-định) |
-| Nguồn lực | [Master Plan Excel](../UniSupport_Master_Plan.xlsx), sheet Resources. PM/BA phụ trách. |
+| Nguồn lực | [Master Plan Excel](../UniSupport_Master_Plan.xlsx), sheet Resources và Capacity Calendar. Căn cứ kiểm thử và sửa lỗi ở sheet QA Estimates. PM/BA phụ trách. |
 | Mốc và task | [Manifest](05-project/requirements.json), `traceability[].milestone` và `plan.tasks`. Kế hoạch truy cập qua [GitHub Issues](https://github.com/nathyu-le/directorofstudentservice/issues) và [Milestones](https://github.com/nathyu-le/directorofstudentservice/milestones). |
 | Báo giá | [Bảng tính](05-project/quotation.xlsx), sheets Hạng mục, Thanh toán. PM/BA phụ trách. |
 | Word và PDF | [Bản theo phiên bản](05-project/sent/README.md). PM/BA giữ hồ sơ phát hành. |

@@ -1,12 +1,12 @@
 # UniSupport — Milestone và kế hoạch theo đầu ra
 
-Revision 6.2 đối chiếu baseline `69d667a`. Ngày và phạm vi của 24 FR giữ theo manifest. Bản 6.2 có 187 TC chức năng và 18 kiểm tra hệ thống, kèm các điểm kiểm sớm NFR.
+Revision 6.3 ngày 29/11/2026 đối chiếu `961ad10`. Sáu mốc mục tiêu và phạm vi 24 FR giữ nguyên. Bản 6.3 có 187 TC chức năng và 18 kiểm tra hệ thống, kèm các điểm kiểm sớm NFR.
 
 ## Cách đọc kế hoạch
 
 Milestone là điểm xác nhận kết quả nghiệp vụ, 0h/0 ngày. Task tạo đầu ra có effort và dependency. Các task đủ đầu vào được làm song song; không bắt toàn bộ công việc chờ milestone trước. Milestone kế tiếp kế thừa điều kiện milestone trước. FR có một milestone hoàn tất chính; báo cáo QA không tự chứng minh FR đã đạt mọi AC.
 
-Giữ gốc lịch 12/10/2026–22/01/2027 và cửa sổ triển khai backend từng FR trong repo; không tự hứa rút ngắn dự án. Kiểm chứng cuối bắt đầu trong cửa sổ 28/12/2026 của lịch cũ. Ngày task/mốc tính lại theo dependency và phân bổ giả định 4h/role/ngày; FE thiết kế và QA fixture được làm sớm sau contract. Đây không phải availability/actual hay cam kết được duyệt. Chưa khấu trừ ngày nghỉ. Không dùng khoảng trắng Gantt để kết luận nhân sự rảnh.
+Mốc mục tiêu giữ 12/10/2026–22/01/2027, sáu ngày theo bảng dưới. Phương án dùng thứ Hai đến thứ Sáu, khóa ngày 01/01/2027. Giả định một người mỗi vai trò, 4 giờ/ngày; riêng QA tối đa 5 giờ vào 16/11, 04/12 và 18/12 để chạy sau tích hợp trước cổng. Các ngày đó và lịch nghỉ còn lại cần xác nhận theo OQ-05. Ngày trong plan là lịch mô phỏng và các ô trống không chứng minh nguồn lực rảnh.
 
 | Mã | Kết quả cần đạt | Ngày dự kiến | FR hoàn tất tại mốc |
 | --- | --- | --- | --- |
@@ -67,13 +67,13 @@ Bằng chứng: build/commit, kết quả test với actual/evidence, PR review 
 
 ## Ngân sách và giới hạn nguồn lực
 
-288h chính: PM 53h; BE 97.5h; FE 64h; QA 73.5h. 32h dự phòng chưa phân task, tổng 320h. Giữ nguyên effort từng chức năng; việc dùng chung được gắn lại đúng đầu ra. PM-05 là 1h/tuần trong 15 tuần, không làm 15h liên tục hoặc full-time cả thanh Gantt. Giờ sửa lỗi giữ nguyên dự toán, không đảm bảo bao phủ mọi lỗi chưa biết; vượt phải xét dự phòng/thay đổi.
+324,65 giờ kế hoạch gồm PM/BA 53 giờ, BE 101,5 giờ, FE 66 giờ và QA 104,15 giờ. Giữ 32 giờ dự phòng chưa phân bổ, tổng đề xuất 356,65 giờ. So với bản 6.2, tăng 30,65 giờ QA và 6 giờ sửa lỗi BE/FE. Đây là dự toán điều chỉnh, vượt mốc tham chiếu 320 giờ của bản 6.2 và cần phê duyệt CR trước khi cam kết. PM-05 giữ một giờ theo dõi mỗi tuần.
 
 ## GitHub, Excel và dữ liệu chuẩn
 
 [Manifest](requirements.json) là nguồn task, FR, ngày, giờ, predecessor và FR → milestone (trường `traceability[].milestone`). [Workbook](../../UniSupport_Master_Plan.xlsx) gồm Master_Gantt, Milestones, WBS, Resources và Change log. Mỗi task công việc có một issue và mốc đích. Issue cha FR không cộng effort. GitHub milestone due là ngày cổng, ngày task giữ trong body.
 
-Mỗi Issue ghi input/output/DoD, link PRD, AC/TC, role, estimate, start/due và links predecessors. Assignee chưa gán khi chưa biết người thật. Link trong body chỉ là truy vết; không tuyên bố đã tạo native dependency. Tiến độ đóng Issue không thay kiểm tra điều kiện nghiệm thu. TC đi theo các task QA hiện có. Rà effort mới qua [R-08](risk-register.md) và [OQ-08](open-questions.md).
+Mỗi Issue ghi input/output/DoD, link PRD, AC/TC, role, estimate, start/due và links predecessors. Assignee chưa gán khi chưa biết người thật. Link trong body chỉ là truy vết; không tuyên bố đã tạo native dependency. Tiến độ đóng Issue không thay kiểm tra điều kiện nghiệm thu. TC đi theo các task QA hiện có và định mức mới trong sheet QA Estimates. Rà effort qua [R-08](risk-register.md) và [OQ-08](open-questions.md).
 
 Áp dụng [quy trình CR](change-control.md) khi đổi phạm vi, ngày, giờ hoặc phụ thuộc. Gantt phản ứng theo Start/Due, kế hoạch phân bổ và successor cần được rà khi lập lại lịch.
 
@@ -91,18 +91,26 @@ MS-01 dùng bộ ca IAM để lập kết quả gốc. Từ MS-02, QA chạy cá
 
 | Mốc | Task QA | Giờ dự kiến | Ca chọn trước |
 | --- | --- | --- | --- |
-| MS-02 | [QA-RG-02](https://github.com/nathyu-le/directorofstudentservice/issues/284) | 1 | TC-IAM-02-03, TC-IAM-03-03, TC-STU-01-04, TC-DSP-01-01 |
-| MS-03 | [QA-RG-03](https://github.com/nathyu-le/directorofstudentservice/issues/285) | 1.25 | TC-STU-01-04, TC-STU-03-05, TC-DSP-04-04, TC-STU-04-05 |
-| MS-04 | [QA-RG-04](https://github.com/nathyu-le/directorofstudentservice/issues/287) | 1 | TC-STU-03-05, TC-STU-04-05, TC-DSP-09-01, TC-STU-05-04, TC-DSP-10-01 |
-| MS-05 | [QA-RG-05](https://github.com/nathyu-le/directorofstudentservice/issues/286) | 1.25 | TC-IAM-03-06, TC-DSP-10-01, TC-RPT-02-04, TC-RPT-05-04, TC-RPT-06-07 |
+| MS-02 | [QA-RG-02](https://github.com/nathyu-le/directorofstudentservice/issues/284) | 2 | TC-IAM-02-03, TC-IAM-03-03, TC-STU-01-04, TC-DSP-01-01 |
+| MS-03 | [QA-RG-03](https://github.com/nathyu-le/directorofstudentservice/issues/285) | 2 | TC-STU-01-04, TC-STU-03-05, TC-DSP-04-04, TC-STU-04-05 |
+| MS-04 | [QA-RG-04](https://github.com/nathyu-le/directorofstudentservice/issues/287) | 1.75 | TC-STU-03-05, TC-STU-04-05, TC-DSP-09-01, TC-STU-05-04, TC-DSP-10-01 |
+| MS-05 | [QA-RG-05](https://github.com/nathyu-le/directorofstudentservice/issues/286) | 1.75 | TC-IAM-03-06, TC-DSP-10-01, TC-RPT-02-04, TC-RPT-05-04, TC-RPT-06-07 |
 
-Chuyển 4,5 giờ QA dùng chung từ QA-02 (1,5), QA-04 (1), QA-05 (0,5) và QA-07 (1,5) sang bốn lượt hồi quy. Giữ 73,5 giờ QA, 288 giờ kế hoạch và 32 giờ dự phòng. Case theo từng FR và các lượt kiểm cuối vẫn là đầu ra đã lên kế hoạch. Nếu bằng chứng trước khác build, cấu hình hoặc phạm vi và không thể dùng lại, ghi chênh lệch và xử lý theo R-08/OQ-08.
+Bốn lượt hồi quy dùng 7,5 giờ theo số ca chạy lại, NFR sớm và thời gian chuẩn bị. QA-04/05/07 vẫn có đủ dự toán cho E2E, NFR trên build tích hợp và retest theo rủi ro, với căn cứ trong sheet QA Estimates.
+
+## Căn cứ ước lượng kiểm thử và sửa lỗi
+
+Mỗi ca chức năng được xếp theo mức thao tác trong [danh mục kiểm thử](requirements.json): 8 phút cho ca một thao tác, 14 phút cho ca đối chiếu quyền, dữ liệu, số liệu hoặc biên, 22 phút cho ca nhiều lượt gửi, lỗi giao dịch, tranh chấp phiên bản hoặc cấu hình phức tạp. Định mức gồm lưu kết quả và bằng chứng. Mỗi FR thêm 5 phút chuẩn bị/reset và làm tròn lên 15 phút. Với FR-STU-01, 11 ca gồm 4 × 8, 4 × 14 và 3 × 22 phút, cộng 5 phút bằng 159 phút, làm tròn thành **2,75 giờ**, so với 1,2 giờ trước. Toàn bộ 187 ca có 87 ca mức 8, 71 ca mức 14 và 29 ca mức 22; sheet QA Estimates đối chiếu chi tiết với các task QA.02, hồi quy và kiểm thử dùng chung.
+
+Dự toán sửa lỗi gồm 3 tình huống NFR ở BE-06, 5 lỗi nghiệp vụ/API/dữ liệu ở BE-07 và 3 lỗi giao diện ở FE-06, cùng giờ tích hợp và tự kiểm. Đây là kịch bản tải mô phỏng. Đếm một lần với lỗi trùng, không xem số giả định là số lỗi đã phát hiện. QA-07 dự toán riêng giờ xác nhận lại lỗi và hồi quy. Sau lần chạy đại diện, đo thời gian thao tác, đối chiếu và ghi bằng chứng. Sai lệch, thiếu người hoặc lỗi vượt kịch bản thì xử lý theo [R-08](risk-register.md) và [OQ-08](open-questions.md).
 
 ## Điều kiện cho mượn nhân sự
 
 Cần lịch tham gia thật, effort còn lại, task/nguồn lực đang chặn, hạn quay lại và tính lại ảnh hưởng mọi successor/milestone. 4h/ngày chỉ là giả định lập lịch, không là số giờ rảnh đã xác nhận. Chưa có các dữ liệu đó thì không kết luận cho mượn được.
 
 ## Lịch sử thay đổi
+
+6.3 bổ sung dự toán theo ca, khóa 01/01/2027, cập nhật ngày task chịu ảnh hưởng và giữ sáu cổng mục tiêu. Giờ và ngày mới được ghi vào Change log.
 
 Bản 6.1 ngày 25/11/2026 thêm bốn sheet và điểm kiểm sớm. Theo Resources, tải BE cao nhất tuần 4 (18 giờ) và tải QA cao nhất tuần 2 (10,5 giờ). Nếu BE giảm còn 2 giờ/ngày, tuần 4 là tuần đầu vượt tải (8 giờ). Cần lập lại thứ tự và dự báo MS-01 vì đây là tuần kết thúc cổng MS-01. Người xác nhận ghi tại Change log khi có quyết định.
 

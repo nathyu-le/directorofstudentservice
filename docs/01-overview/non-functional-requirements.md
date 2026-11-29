@@ -1,6 +1,6 @@
 # Yêu cầu phi chức năng của PRD
 
-Ngưỡng prototype theo thiết kế đề xuất. Phạm vi FR và điểm kiểm sớm dưới đây bổ sung vào đầu ra QA hiện có. MS-06 kiểm lại trên bản tích hợp. QA thực hiện các lượt theo phạm vi trên build tích hợp khả dụng, dùng chung fixture và phép đo với FR khi đủ bằng chứng. Cột cuối phân công task chạy, ghi hoặc rà bằng chứng trước khi đóng mốc. Phần kiểm tra bổ sung trong dự toán cũ phải được rà theo OQ-08/R-08.
+Ngưỡng prototype theo thiết kế đề xuất. Phạm vi FR và điểm kiểm sớm dưới đây bổ sung vào đầu ra QA hiện có. MS-06 kiểm lại trên bản tích hợp. QA thực hiện các lượt theo phạm vi trên build tích hợp khả dụng, dùng chung fixture và phép đo với FR khi đủ bằng chứng. Cột cuối phân công task chạy, ghi hoặc rà bằng chứng trước khi đóng mốc. Giờ kiểm sớm và cuối nằm ở [Master Plan](../05-project/master-alignment.md#căn-cứ-ước-lượng-kiểm-thử-và-sửa-lỗi). Tải thực tế được đo và rà qua OQ-08/R-08.
 
 | NFR | Điều kiện đo/đạt | Phạm vi | Cổng và công việc kiểm |
 | --- | --- | --- | --- |
