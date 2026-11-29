@@ -19,14 +19,14 @@
 | Change request | [Quy trình](05-project/change-control.md) và [mẫu issue](../.github/ISSUE_TEMPLATE/4-change-request.md) |
 | Definition of Done | [QA mục 4.3](../qc%26qa/QA.md#43-definition-of-done-theo-loại-công-việc) |
 
-## Đối chiếu mã với template
+## Quy ước mã chung của hồ sơ dự án
 
-| Mẫu của thầy | Mã dùng tại UniSupport |
+| Mã tham chiếu chung | Mã dùng tại UniSupport |
 | --- | --- |
 | M01–M04 | M01 = STU, M02 = DSP, M03 = RPT, M04 = IAM. |
 | FR-STU-01/AC-01 | AC-STU-01-01. Đoạn STU-01 chỉ FR, hai số cuối là thứ tự AC trong FR. |
 | TS-xx | TC-`<module>-<FR>-<AC>` đối với test chức năng. E2E-xx là kịch bản xuyên luồng, NFR-xx và MET-xx là nhóm kiểm/đo riêng. |
-| Q-xx, MS-xx, R-xx, CR-xx | Cùng quy ước của template. Q-05 là công việc dùng chung và Q-06 là dự phòng. |
+| Q-xx, MS-xx, R-xx, CR-xx | Các mã này dùng chung trong hồ sơ dự án. Q-05 là công việc dùng chung và Q-06 là dự phòng. |
 
 PM/BA là owner của parent issue theo Team Charter. Các mã đã dùng trong issue, Excel và test được giữ để đường dẫn cũ còn truy vết được. Ma trận nối mã từng AC với test, parent issue, task QA, milestone và báo giá.
 
