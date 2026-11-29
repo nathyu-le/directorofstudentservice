@@ -134,7 +134,7 @@ Phân nhóm dưới đây là quy ước vận hành đề xuất cho bản kế
 | Nghiêm trọng | Chặn luồng chính, kết quả nghiệp vụ sai, sai quyền/lộ hồ sơ hoặc sai/mất dữ liệu; ví dụ gửi tạo hai yêu cầu do cùng key, người cũ vẫn sửa hồ sơ, số báo cáo sai | Ưu tiên khắc phục; FR/cổng liên quan chưa được xác nhận khi còn lỗi. Có workaround không tự làm lỗi dữ liệu/quyền thành thông thường |
 | Thông thường | Vấn đề trình bày/hướng dẫn/thao tác có ảnh hưởng giới hạn, không gây các hậu quả trên | Ghi bug, owner và hạn. Chỉ được để lại tại cổng khi không vi phạm AC/TC bắt buộc và có quyết định chấp nhận phù hợp; không biến Fail thành Pass |
 
-Mức độ ảnh hưởng khác với thứ tự ưu tiên. PM/BA cùng QA/BE/FE xác định việc cần sửa trước dựa trên tác động, dependency và mốc; không đặt thời hạn sửa cố định khi chưa thống nhất. Nếu bất đồng về expected, PM/BA xử lý theo PRD/OQ/CR; nếu implementation đúng PRD nhưng cần hành vi khác thì đó là thay đổi cần review.
+Mức độ ảnh hưởng khác với thứ tự ưu tiên. PM/BA cùng QA/BE/FE xác định việc cần sửa trước dựa trên tác động, dependency và mốc; không đặt thời hạn sửa cố định khi chưa thống nhất. Khi bất đồng về expected, dùng [quy trình xử lý bất đồng trong Team Charter](../TeamCharter.md#xử-lý-bất-đồng) với bản PRD/OQ và bằng chứng đang áp dụng; nếu implementation đúng PRD nhưng cần hành vi khác thì đó là thay đổi cần review.
 
 ### 5.2. Ghi nhận và xử lý defect
 
@@ -154,7 +154,7 @@ Lỗi thông thường được chấp nhận để lại cần lý do, tác đ�
 | Fail | Đã có ít nhất một expected không đạt | Defect ID, actual và tác động; nếu bước sau bị chặn thì ghi thêm blocker, không che Fail bằng Blocked |
 | Blocked | Có trở ngại khiến chưa đủ căn cứ kết luận Pass/Fail | Nguyên nhân, bước đã chạy, owner gỡ và dependency |
 
-Tạm dừng nhánh khi build/seed không tái lập, expected mâu thuẫn, môi trường ngừng hoạt động hoặc lỗi chặn khiến kết quả sau không đáng tin. Báo PM/BA, ghi phạm vi và owner. Tiếp tục khi đầu vào/bản sửa đã review, xác định lại build/seed và smoke phù hợp đủ điều kiện; case độc lập vẫn được chạy. Không tự dời ngày Master để che phần chậm.
+Tạm dừng nhánh khi build/seed không tái lập, expected mâu thuẫn, môi trường ngừng hoạt động hoặc lỗi chặn khiến kết quả sau không đáng tin. Báo PM/BA, ghi phạm vi và owner. Nếu PM/BA là một bên của bất đồng hoặc quá hạn nội bộ, chuyển cấp theo Team Charter. Tiếp tục khi đầu vào/bản sửa đã review, xác định lại build/seed và smoke phù hợp đủ điều kiện; case độc lập vẫn được chạy. Không tự dời ngày Master để che phần chậm.
 
 Sự cố môi trường/quyền/dữ liệu xử lý theo QA mục 6: báo và giới hạn ảnh hưởng, giữ bằng chứng, khôi phục có kiểm soát, sửa nguyên nhân và QC xác minh lại. Khôi phục môi trường không tự làm các case chưa chạy thành Pass hoặc thay thế vòng xử lý defect.
 

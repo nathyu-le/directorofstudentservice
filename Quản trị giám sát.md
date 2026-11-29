@@ -21,6 +21,10 @@ Tại ngày chốt báo cáo, lấy các task công việc trong phạm vi (khô
 
 Báo vàng khi SPI dưới 1 hoặc dự báo xuất hiện chênh lệch effort cần phương án sửa. Báo đỏ khi dự báo vượt ngày mốc hoặc cổng còn lỗi nghiêm trọng. Owner tạo/cập nhật issue ngay khi phát hiện, PM/BA rà thứ tự và dự phòng, chuyển đại diện khách hàng nếu ảnh hưởng cam kết. Theo [QC](qc%26qa/QC.md#51-phân-loại-và-ưu-tiên), mức lỗi là **Nghiêm trọng** hoặc **Thông thường**. Ưu tiên theo tác động và mốc liên quan. Thời hạn xử lý được ghi theo từng lỗi, sau khi có đánh giá.
 
+## Chuyển cấp bất đồng
+
+Áp dụng [quy trình xử lý bất đồng trong Team Charter](TeamCharter.md#xử-lý-bất-đồng) khi các vai trò không thống nhất cách làm, expected hoặc nguồn lực. Theo dõi hạn xử lý và người có thẩm quyền trên issue liên quan. Khi bất đồng chặn một mốc, ghi tác động trong báo cáo mốc và báo ngay cho người điều phối hoặc thành viên Ban quản lý độc lập theo Charter.
+
 ## Thay đổi và hồ sơ quyết định
 
 Dùng [quy trình kiểm soát thay đổi](docs/05-project/change-control.md) làm nguồn duy nhất cho phê duyệt và đồng bộ. Biên bản trên issue ghi ngày, người quyết định, lựa chọn, lý do, người theo dõi và liên kết PR/bằng chứng.

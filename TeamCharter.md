@@ -90,6 +90,13 @@ Nhóm tự xác nhận kênh chat, giờ tham gia và thời gian phản hồi. 
 
 PM ghi quyết định sau họp/chat vào log và task, gồm người xác nhận, lý do, phiên bản, owner và hạn. Vấn đề FR/AC/scope hỏi PM; API/DB/quyền hỏi BE; UI/kết nối hỏi FE; fixture/result/bug hỏi QA. Nếu vắng, owner bàn giao task/branch/build/input/blocker, PM xác nhận người tiếp nhận; không mặc định có người rảnh thay.
 
+### Xử lý bất đồng
+
+1. Người phát hiện ghi ngay vào issue đang bị ảnh hưởng. Hai bên ghi phương án, FR/AC hoặc dữ liệu liên quan, effort và rủi ro của từng phương án. Với bất đồng về expected, dùng phiên bản PRD/OQ đã ghi và bằng chứng tái hiện. Với tranh chấp nguồn lực, dùng WBS, lịch đã xác nhận và dependency.
+2. PM/BA lắng nghe hai bên và đưa ra quyết định nội bộ hoặc phương án tạm thời trước cuối ngày làm việc kế tiếp, trong phạm vi đã thống nhất. Nếu có nguy cơ chặn mốc, báo ngay và xử lý trước khi tiếp tục task bị ảnh hưởng. Việc độc lập có thể tiếp tục.
+3. Nếu hết hạn vẫn chưa có quyết định, hoặc PM/BA là một bên của bất đồng, một thành viên không liên quan thuộc Ban quản lý dự án ghi nhận, lấy ý kiến và quyết định phần nội bộ. Người tham gia bất đồng không tự phê duyệt. Đổi hành vi, phạm vi, tiêu chí nghiệm thu, giá hoặc mốc đã cam kết phải qua CR, gửi đại diện được ủy quyền của Aurora University (Mô phỏng) theo quy trình bên dưới.
+4. Người điều phối ghi trên issue thời điểm, căn cứ, phương án được chọn, người quyết định, người thực hiện, hạn theo dõi và liên kết quyết định/CR. Trong khi chưa có kết luận, ghi Blocked cho task hoặc case bị ảnh hưởng khi có trở ngại thực tế. Giữ expected và kết quả đã ghi cho đến khi có quyết định hợp lệ.
+
 Thay đổi hành vi, phân loại, đánh giá, người duyệt và đồng bộ theo [quy trình CR](docs/05-project/change-control.md). Reviewer tra issue quyết định trước khi nhập PR.
 
 ## 6. Lưu đầu ra và đồng bộ
