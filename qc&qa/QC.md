@@ -1,10 +1,10 @@
 # UniSupport — Kế hoạch kiểm soát chất lượng QC
 
-**Phiên bản 3.2 · 25/11/2026 · Kế hoạch thực hiện, chờ review; kết quả chỉ ghi khi có kiểm thử thật.**
+**Phiên bản 3.3 · 29/11/2026 · Kế hoạch thực hiện, chờ review; kết quả chỉ ghi khi có kiểm thử thật.**
 
 ## 1. Phạm vi và điều kiện thực thi
 
-QC kiểm tra sản phẩm theo PRD/Master Plan v6.2, ghi expected/actual, bằng chứng, defect và kết quả kiểm lại. [QA.md](QA.md) giữ quy tắc quy trình, quản lý sản phẩm và cổng chất lượng. Phạm vi kiểm chứng gồm bốn module, 24 FR, 187 TC chức năng, tám E2E, sáu NFR và bốn MET.
+QC kiểm tra sản phẩm theo PRD/Master Plan hiện hành, ghi expected/actual, bằng chứng, defect và kết quả kiểm lại. [QA.md](QA.md) giữ quy tắc quy trình, quản lý sản phẩm và cổng chất lượng. Phạm vi kiểm chứng gồm bốn module, 24 FR, 187 TC chức năng, tám E2E, sáu NFR và bốn MET.
 
 | Module | FR | TC chức năng |
 | --- | --- | --- |
@@ -15,7 +15,7 @@ QC kiểm tra sản phẩm theo PRD/Master Plan v6.2, ghi expected/actual, bằn
 
 Sử dụng bộ case và expected trong repo. Không thêm upload, email/SMS, xuất dữ liệu, tài khoản mới, module hoặc rule tính hạn không có trong baseline. Các rule gắn OQ cần được xác nhận; đạt expected của thiết kế đề xuất không thay quyết định nghiệp vụ.
 
-Repo tham chiếu theo [baseline 6.2](../docs/05-project/requirements.json) chưa chứa mã ứng dụng/test tự động/CI; 205 kiểm tra nguồn còn `Not Run`. Tài liệu không khẳng định đã có build chạy được. Bản UI chỉ cho phép kết luận phần điều hướng, hiển thị và trạng thái đã kiểm; API, phân quyền server, transaction, dữ liệu lưu và báo cáo thật cần build tích hợp.
+Repo tham chiếu theo [baseline hiện hành](../docs/05-project/requirements.json) chưa chứa mã ứng dụng/test tự động/CI; 205 kiểm tra nguồn còn `Not Run`. Tài liệu không khẳng định đã có build chạy được. Bản UI chỉ cho phép kết luận phần điều hướng, hiển thị và trạng thái đã kiểm; API, phân quyền server, transaction, dữ liệu lưu và báo cáo thật cần build tích hợp.
 
 ### 1.1. Người thực hiện
 
@@ -160,7 +160,7 @@ Sự cố môi trường/quyền/dữ liệu xử lý theo QA mục 6: báo và 
 
 ## 6. Lịch và điều kiện mốc
 
-Ngày dưới đây giữ theo Master v6.2; là target, không phải actual.
+Ngày dưới đây giữ theo Master hiện hành; là target, không phải actual.
 
 | Mốc và đầu ra | Ngày dự kiến | Phạm vi kiểm chứng |
 | --- | --- | --- |
@@ -183,7 +183,7 @@ MS-01…05 phân bổ đủ 187 TC chức năng. MS-06 kiểm chứng toàn bộ
 | [QA-10](https://github.com/nathyu-le/directorofstudentservice/issues/58) | 07/01/2027 | Kết quả E2E-08 và NFR-DEP-01 trên môi trường sạch |
 | [QA-09](https://github.com/nathyu-le/directorofstudentservice/issues/57) | 08/01/2027 | Test report và user/setup guide |
 
-QA-04 và QA-05 cùng phụ thuộc MS-05, có thể thực hiện song song nếu đủ input. QA-06 cần QA-04/BE-06; QA-07 cần BE-07/FE-06/QA-06; QA-10 cần BE-08/FE-07. Sau QA-10 là QA-09 → QA-08 → PM-08 → PM-09 theo Master. Các nhánh sửa/đóng gói giữ dependency trong nguồn, không thay bằng chuỗi tuần tự chung. QA-08 rà hồ sơ ngày 11/01/2027; PM-08 review ngày 12/01; PM-09 trình bày/bàn giao dự kiến 13/01; due MS-06 vẫn là 22/01/2027.
+QA-04 và QA-05 cùng phụ thuộc MS-05, có thể thực hiện song song nếu đủ input. QA-06 cần QA-04/BE-06; QA-07 cần BE-07/FE-06/QA-06; QA-10 cần BE-08/FE-07. Sau QA-10 là QA-09 → QA-08 → PM-08 → PM-09 theo Master. Các nhánh sửa/đóng gói giữ dependency trong nguồn, không thay bằng chuỗi tuần tự chung. Ngày của các task tham chiếu [Master Plan](../docs/05-project/master-alignment.md); PM-09 dự kiến hoàn tất ngày 2027-01-18 trước due MS-06.
 
 **Exit criteria:** task áp dụng DoD theo loại đầu ra ở QA mục 4.3; parent FR cần đủ AC/TC đạt trên build tích hợp. Cổng/bàn giao cần kết quả đầy đủ của scope tương ứng, không còn lỗi chặn luồng/sai quyền/sai hoặc mất dữ liệu, các lỗi khác có quyết định phù hợp. Bộ bàn giao phải có source/prototype đúng phạm vi, schema/seed/config mẫu không secret, guide và bằng chứng chạy lại E2E-08/NFR-DEP-01. OQ ảnh hưởng nghiệm thu phải có quyết định phù hợp. Thay code/config/seed sau kiểm chứng thì đánh giá và chạy lại phần ảnh hưởng trước dùng hồ sơ cũ để bàn giao.
 
@@ -207,7 +207,7 @@ Luôn tách số Pass/Fail/Blocked/Not Run của **187 TC chức năng, 8 E2E, 6
 
 ## 8. Nguồn áp dụng
 
-- [PRD và kế hoạch v6.2](../docs/05-project/requirements.json); [scope](../docs/01-overview/scope.md).
+- [PRD và kế hoạch hiện hành](../docs/05-project/requirements.json); [scope](../docs/01-overview/scope.md).
 - [Quyền](../docs/02-domain/permissions.md), [vòng đời](../docs/02-domain/lifecycle.md), [API](../docs/02-domain/api-contract.md), [từ điển dữ liệu](../docs/02-domain/data-dictionary.md).
 - [FR–AC–TC](../docs/04-acceptance/traceability-matrix.md); [test chức năng](../docs/04-acceptance/test-cases.md); [test hệ thống](../docs/04-acceptance/system-tests.md).
 - [Master Gantt](../UniSupport_Master_Plan.xlsx); [milestone](../docs/05-project/master-alignment.md); [Team Charter](../TeamCharter.md); [câu hỏi mở](../docs/05-project/open-questions.md).

@@ -29,7 +29,7 @@ Mẫu cập nhật task: `Task ID / build hoặc PR / đã làm / actual hours /
 
 ### 3.1 Làm rõ và chuẩn bị
 
-PM lấy FR từ `docs/05-project/requirements.json` v6.2, đối chiếu Markdown và proposal. BE/FE/QA review đầu vào, quyền, trạng thái, trường dữ liệu, lỗi và AC. Câu hỏi chưa đủ nguồn ghi vào Open Questions, không coi thiết kế đề xuất là quyết định đã được đại diện Aurora University (Mô phỏng) duyệt.
+PM lấy FR từ `docs/05-project/requirements.json`, đối chiếu Markdown và proposal. BE/FE/QA review đầu vào, quyền, trạng thái, trường dữ liệu, lỗi và AC. Câu hỏi chưa đủ nguồn ghi vào Open Questions, không coi thiết kế đề xuất là quyết định đã được đại diện Aurora University (Mô phỏng) duyệt.
 
 Mỗi FR là parent không tính giờ riêng. PM/BA (Mô phỏng) chịu trách nhiệm theo dõi đầu ra, mốc và điều kiện đóng parent issue. Owner từng task con được ghi theo vai trò; mọi task dùng danh mục AC/TC ở [ma trận truy vết](docs/04-acceptance/traceability-matrix.md). Task triển khai gồm:
 
@@ -105,7 +105,7 @@ GitHub lưu bản tài liệu, task, bug, feedback, quyết định, PR và mile
 
 ## 7. Xác nhận áp dụng
 
-PM/BA lưu xác nhận lịch và đầu mối thật trong GitHub Issue khi có. Trần ngân sách giờ là 288h chính + 32h dự phòng. Giờ dự phòng chưa giao task; chỉ dùng khi PM ghi nhận nguyên nhân, owner, tác động chi phí/mốc và quyết định. Phân bổ giờ theo task và ngày trong Master vẫn là đề xuất cần review, không là giờ thực tế đã làm. Khi thiếu giờ, ghi chênh lệch và xử lý dự phòng/CR; không tự cắt scope hoặc ghi Done/Pass để vừa ngân sách.
+PM/BA lưu xác nhận lịch và đầu mối thật trong GitHub Issue khi có. Dự toán giờ và dự phòng dùng bản hiện hành của [Master Plan](docs/05-project/master-alignment.md#ngân-sách-và-giới-hạn-nguồn-lực). Số điều chỉnh cần CR trước khi cam kết. Giờ dự phòng chưa giao task; chỉ dùng khi PM ghi nhận nguyên nhân, owner, tác động chi phí/mốc và quyết định. Phân bổ giờ theo task và ngày trong Master vẫn là đề xuất cần review, không là giờ thực tế đã làm. Khi thiếu giờ, ghi chênh lệch và xử lý dự phòng/CR; không tự cắt scope hoặc ghi Done/Pass để vừa ngân sách.
 
 ## 8. Review cổng kết quả và bàn giao
 
@@ -113,5 +113,5 @@ PM và QA đối chiếu task/FR/AC với checklist từng milestone; demo trên
 
 QA-04 chạy E2E-01..07; QA-05 chạy 5 NFR trừ NFR-DEP-01; QA-06 đo 4 MET. BE/FE sửa rồi QA-07 retest/regression; BE-08 và FE-07 chuẩn bị gói/hướng dẫn. QA-10 mới kiểm E2E-08 và NFR-DEP-01 trên môi trường sạch; QA-09 chốt test report, QA-08 rà hồ sơ, PM-08 review rồi PM-09 bàn giao. Thay code sau kiểm chứng phải chạy lại test bị ảnh hưởng.
 
-Giữ 288h chính và 32h dự phòng chưa giao task. Lịch nguồn 12/10/2026–22/01/2027 vẫn là dự kiến; 4h/role/ngày là giả định xếp lịch, chưa xác nhận availability. Khi nhóm cung cấp lịch thật, PM phải tính lại lịch và tác động trước khi cam kết hoặc cho mượn người. Không coi thay kế hoạch là đã hoàn tất công việc quá khứ.
+Giờ và lịch dự kiến dùng [Master Plan](docs/05-project/master-alignment.md). Đối chiếu Capacity Calendar trước khi chốt, vì năng lực theo vai trò vẫn cần xác nhận. Khi nhóm cung cấp lịch thật, PM phải tính lại lịch và tác động trước khi cam kết hoặc cho mượn người. Không coi thay kế hoạch là đã hoàn tất công việc quá khứ.
 
